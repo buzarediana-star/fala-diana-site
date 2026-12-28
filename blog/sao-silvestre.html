@@ -2,7 +2,7 @@
 <html lang="fr" class="nojs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La course de São Silvestre et les « simpatias » du Nouvel An au Brésil</title>
 <meta name="description" content="Pourquoi les Brésiliens courent le 31 décembre à São Paulo, une idée venue de Paris, et les « simpatias » porte-bonheur du Nouvel An expliquées aux francophones.">
 <link rel="canonical" href="https://www.fala-diana.com/blog/sao-silvestre.html">
@@ -13,15 +13,18 @@
 <meta property="og:image" content="https://www.fala-diana.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4EDE1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aHpZq8CG2MhqL+iaStnNwMR7JEuaeuF6Ww+7vyB2DYg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preload" href="../fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=8">
 
 </head>
 <body class="br">
+<div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a href="../" aria-label="Fala Diana, accueil"><img src="../assets/logo.png" alt="Logo Fala Diana" width="48" height="48"></a>
-<nav><a href="../apprendre-portugais-bresil.html" class="hide-m">Apprendre le portugais</a><a href="../faux-amis-portugais-francais.html" class="hide-m">Faux amis</a><a href="../celpe-bras.html" class="hide-m">CELPE-Bras</a><a href="../blog/">Blog</a><a class="lang" href="../pt/">🇧🇷 Português</a><a class="btn acc" href="#telecharger">Télécharger</a></nav>
+<nav><a href="../apprendre-portugais-bresil.html" class="hide-m">Apprendre le portugais</a><a href="../faux-amis-portugais-francais.html" class="hide-m">Faux amis</a><a href="../celpe-bras.html" class="hide-m">CELPE-Bras</a><a href="../blog/">Blog</a><div class="seg" role="group" aria-label="Choisir la langue / Escolher o idioma"><span aria-current="true" title="Je parle français, j'apprends le portugais">🇫🇷→🇧🇷</span><a href="../pt/" lang="pt-BR" title="Falo português, quero aprender francês">🇧🇷→🇫🇷</a></div><a class="btn acc" href="#telecharger">Télécharger</a></nav>
 </div></header>
 <main>
 <section class="page-hero"><div class="wrap article">
@@ -52,16 +55,24 @@
 <a class="btn light" href="https://play.google.com/store/apps/details?id=fala.diana.off" rel="noopener">▶ Disponible sur Google Play</a>
 </div></div></section>
 </main>
+<a class="mbar" href="#telecharger">📲 Télécharger l'appli gratuitement</a>
 <footer><div class="wrap">
 <div style="max-width:420px"><img src="../assets/logo.png" alt="" width="64" height="64" style="margin-bottom:8px;background:#fff;border-radius:50%"><p>Fala Diana, l'appli créée en Guyane pour passer du français au portugais du Brésil… et inversement.</p></div>
 <div><strong>Suis-nous</strong><br>
 <a href="https://www.instagram.com/fala.diana/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/1442708308919218" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@fala.diana" rel="noopener">TikTok</a></div>
-<div><a href="../mentions-legales.html">Mentions légales</a><br><a href="https://faladiana.app/privacy" rel="noopener">Confidentialité</a><br>© 2026 Fala Diana</div>
+<div><a href="../mentions-legales.html">Mentions légales</a><br><a href="../confidentialite.html">Confidentialité</a><br><a href="../cgv-cours.html">CGV des cours</a><br>© 2026 Fala Diana</div>
 </div></footer>
 <script>
 document.documentElement.classList.remove('nojs');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal').forEach((el,k)=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('reveal'));el.style.setProperty('--d',(sib.indexOf(el)*70)+'ms');io.observe(el)});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pg=document.querySelector('.progress'),mb=document.querySelector('.mbar'),rt=document.querySelector('.route .map'),hero=document.querySelector('.hero,.page-hero'),cta=document.getElementById('telecharger');
+let vis={h:true,c:false};const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===hero)vis.h=e.isIntersecting;else vis.c=e.isIntersecting});mb&&mb.classList.toggle('on',!vis.h&&!vis.c)});hero&&io2.observe(hero);cta&&io2.observe(cta);
+const tick=()=>{const d=document.documentElement,p=d.scrollTop/((d.scrollHeight-d.clientHeight)||1);pg&&(pg.style.transform='scaleX('+p+')');if(rt){const r=rt.getBoundingClientRect(),v=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*0.8)));rt.style.setProperty('--p',v)}};addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});tick();
+if(rt){const path=rt.querySelector('path'),pl=rt.querySelector('.plane'),L=path.getTotalLength();path.style.strokeDasharray=L;const mv=()=>{const v=+getComputedStyle(rt).getPropertyValue('--p')||0;path.style.strokeDashoffset=L*(1-v);const pt=path.getPointAtLength(L*v),bb=rt.getBoundingClientRect();pl.style.transform='translate('+(pt.x/1000*bb.width)+'px,'+(pt.y/160*bb.height)+'px) translate(-50%,-60%)'};addEventListener('scroll',()=>requestAnimationFrame(mv),{passive:true});addEventListener('resize',mv);mv()}
+document.querySelectorAll('.tw').forEach(el=>{const W=JSON.parse(el.dataset.w);if(RM){el.textContent=W[0];return}let i=0,j=0,del=false;const step=()=>{const w=W[i];el.textContent=w.slice(0,j);if(!del&&j<w.length){j++;setTimeout(step,70)}else if(!del){del=true;setTimeout(step,1600)}else if(j>0){j--;setTimeout(step,35)}else{del=false;i=(i+1)%W.length;setTimeout(step,300)}};step()});
+{const Y=document.querySelector('.yts');if(Y){const fr=Y.dataset.lang==='fr',R=Y.dataset.root;const card=(v,f)=>{const b=document.createElement('button');b.type='button';b.className='yt'+(f?' feat':'');b.dataset.id=v.id;b.setAttribute('aria-label',(fr?'Lire la vidéo : ':'Assistir ao vídeo: ')+v.title);const i=document.createElement('img');i.src=v.thumb.startsWith('http')?v.thumb:R+v.thumb;i.alt='';i.loading='lazy';i.width=360;i.height=640;b.append(i);if(f){const n=document.createElement('span');n.className='yt-new';n.textContent='🆕 '+(fr?'Nouvelle vidéo':'Vídeo nova');b.append(n)}const p=document.createElement('span');p.className='play';b.append(p);const t=document.createElement('span');t.className='yt-t';t.textContent=v.title;b.append(t);return b};fetch(R+'data/videos.json',{cache:'no-store'}).then(r=>r.json()).then(A=>{const now=new Date().toISOString(),M=A.filter(v=>(v.lang===Y.dataset.lang||v.lang==='both')&&v.published<=now);if(!M.length)return;const a=document.createElement('div');a.className='yt-main';a.append(card(M[0],true));const m=document.createElement('div');m.className='yt-more';M.slice(1,7).forEach(v=>m.append(card(v)));Y.replaceChildren(a,m)}).catch(()=>{});Y.addEventListener('click',e=>{const b=e.target.closest('.yt');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&playsinline=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='yt-frame'+(b.classList.contains('feat')?' feat':'');b.replaceWith(f)})}}
 {const z=document.querySelector('.quiz');if(z){const Q=JSON.parse(z.dataset.q);let i=0;const q=z.querySelector('.q'),o=z.querySelector('.opts'),f=z.querySelector('.fb'),n=z.querySelector('.next');
 const show=()=>{const c=Q[i];q.textContent=c.q;f.textContent='';n.hidden=true;o.innerHTML='';c.o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{o.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===c.a)x.classList.add('ok')});if(k!==c.a)b.classList.add('ko');f.textContent=(k===c.a?z.dataset.ok:z.dataset.ko)+' '+c.e;n.hidden=false};o.appendChild(b)})};
 n.onclick=()=>{i=(i+1)%Q.length;show()};show()}}
