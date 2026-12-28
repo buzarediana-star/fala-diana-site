@@ -5,7 +5,7 @@ import os, json
 SITE = "https://www.fala-diana.com"
 APPSTORE = "https://apps.apple.com/fr/app/faladiana/id6762306241"
 APPSTORE_BR = "https://apps.apple.com/br/app/faladiana/id6762306241"
-PLAY = "https://play.google.com/store/apps/details?id=fala.diana.off"
+PLAY = "https://play.google.com/store/apps/details?id=fala.diana.off&referrer=utm_source%3Dfala-diana.com%26utm_medium%3Dsite"
 _CF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "contact.txt")
 CONTACT = os.environ.get("FD_CONTACT") or (open(_CF).read().strip() if os.path.exists(_CF) else "contact@fala-diana.com")  # adresse de contact : data/contact.txt (confirmée par Diana le 27/12/2026)
 QFR = [{"q": "Que veut dire « esquisito » ?", "o": ["Exquis", "Bizarre", "Délicieux"], "a": 1, "e": "« Esquisito » = bizarre. Pour un plat exquis, dis « delicioso » !"}, {"q": "Sur une porte, « PUXE » veut dire…", "o": ["Poussez", "Tirez", "Entrée"], "a": 1, "e": "« Puxar » = tirer. Pour pousser : « empurrar »."}, {"q": "« Que chato ! », ça veut dire…", "o": ["Quel joli chat !", "Que c'est pénible !", "Quel château !"], "a": 1, "e": "« Chato » = pénible, ennuyeux. Le chat, c'est « o gato »."}, {"q": "Au Brésil, « o presunto », c'est…", "o": ["Le suspect", "Le jambon", "Le président"], "a": 1, "e": "« O presunto » = le jambon. Le suspect, c'est « o suspeito »."}]
@@ -114,6 +114,23 @@ document.querySelectorAll('.tw').forEach(el=>{{const W=JSON.parse(el.dataset.w);
 {{const z=document.querySelector('.quiz');if(z){{const Q=JSON.parse(z.dataset.q);let i=0;const q=z.querySelector('.q'),o=z.querySelector('.opts'),f=z.querySelector('.fb'),n=z.querySelector('.next');
 const show=()=>{{const c=Q[i];q.textContent=c.q;f.textContent='';n.hidden=true;o.innerHTML='';c.o.forEach((t,k)=>{{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{{o.querySelectorAll('button').forEach((x,j)=>{{x.disabled=true;if(j===c.a)x.classList.add('ok')}});if(k!==c.a)b.classList.add('ko');f.textContent=(k===c.a?z.dataset.ok:z.dataset.ko)+' '+c.e;n.hidden=false}};o.appendChild(b)}})}};
 n.onclick=()=>{{i=(i+1)%Q.length;show()}};show()}}}}
+{{const A='https://api.faladiana.app/api/site/events',N=navigator,L=document.documentElement.lang.startsWith('pt')?'pt':'fr';
+let off=false;try{{off=localStorage.getItem('fd_noaudience')==='1'}}catch(e){{}}
+if(N.doNotTrack==='1'||N.globalPrivacyControl)off=true;
+const send=(e,name,src)=>{{if(off)return;try{{fetch(A,{{method:'POST',keepalive:true,headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{e,lang:L,page:location.pathname,name,src}})}}).catch(()=>{{}})}}catch(x){{}}}};
+const src=(()=>{{const q=new URLSearchParams(location.search).get('utm_source');const r=(q||document.referrer||'').toLowerCase();if(!r)return'direct';
+if(!q){{try{{if(new URL(r).host===location.host)return'site'}}catch(e){{}}}}
+for(const k of['instagram','facebook','tiktok','youtube','google','bing','whatsapp','linkedin','threads'])if(r.includes(k)||(k==='facebook'&&(r.includes('fb.')||r.includes('fb.me')))||(k==='whatsapp'&&r.includes('wa.me')))return k;return'other'}})();
+send('view',null,src);
+const SEC={{hero:'hero',news:'news',route:'route',vids:'vids',faq:'faq',cta:'telecharger'}};const seen=new Set();
+const io3=new IntersectionObserver(es=>es.forEach(en=>{{if(!en.isIntersecting)return;const n=en.target.dataset.sec;if(n&&!seen.has(n)){{seen.add(n);send('section',n)}}io3.unobserve(en.target)}}),{{threshold:.35}});
+document.querySelectorAll('main section').forEach(sc=>{{let n=sc.id==='cours'?'cours':null;if(!n)for(const c in SEC)if(sc.classList.contains(c)){{n=SEC[c];break}}if(n){{sc.dataset.sec=n;io3.observe(sc)}}}});
+document.addEventListener('click',ev=>{{const a=ev.target.closest('a,button');if(!a)return;const h=(a.getAttribute('href')||'').toLowerCase();let n=null;
+if(h.includes('apps.apple.com'))n='appstore';else if(h.includes('play.google.com'))n='googleplay';else if(a.classList.contains('yt')||h.includes('youtube.com'))n='youtube';
+else if(h.startsWith('mailto:'))n=/devis|orçamento|orcamento/i.test(a.textContent)?'devis':'contact';else if(h.includes('cgv')||h.includes('condicoes'))n='cgv';
+else if(h.includes('wa.me')||h.includes('whatsapp'))n='whatsapp';else if(a.closest('.seg,.pick'))n='lang-switch';
+if(n)send('click',n)}},{{capture:true}});
+document.querySelectorAll('[data-optout]').forEach(b=>{{const upd=()=>{{b.textContent=off?b.dataset.on:b.dataset.off}};upd();b.onclick=()=>{{off=!off;try{{off?localStorage.setItem('fd_noaudience','1'):localStorage.removeItem('fd_noaudience')}}catch(e){{}}upd()}}}})}}
 </script>
 </body></html>'''
     full = os.path.join(OUT, path)
@@ -121,7 +138,7 @@ n.onclick=()=>{{i=(i+1)%Q.length;show()}};show()}}}}
     import hashlib, base64, re as _re
     hs = ["'sha256-" + base64.b64encode(hashlib.sha256(m.encode()).digest()).decode() + "'" for m in _re.findall(r'<script>(.*?)</script>', html, _re.S)]
     csp = ("default-src 'self'; script-src 'self' " + ' '.join(hs) + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; "
-           "font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests")
+           "font-src 'self'; connect-src 'self' https://api.faladiana.app; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests")
     html = html.replace('__CSP__', csp)
     open(full, 'w').write(html)
     return canonical
@@ -498,7 +515,7 @@ body = f'''
 <figure class="phone"><img src="../assets/app-lecon.jpg" alt="Uma aula no app Fala Diana" loading="lazy" width="390" height="844"><figcaption>Aulas curtas</figcaption></figure>
 <figure class="phone"><img src="../assets/app-pratique.jpg" alt="Prática oral no app Fala Diana" loading="lazy" width="390" height="844"><figcaption>Prática oral</figcaption></figure>
 </div><p class="credit">Capturas da versão para francófonos.</p></div></section>
-<section class="sec-c5"><div class="wrap split">
+<section class="sec-c5" id="cours"><div class="wrap split">
 <div><img class="avatar" src="../assets/diana-avatar.jpg" alt="Diana, professora de francês" width="120" height="120" loading="lazy"><h2>Quer aulas com professora?</h2>
 <p>A Diana também dá <strong>aulas particulares</strong> e <strong>aulas em grupo</strong>, por vídeo ou presencialmente em Caiena. Sob demanda e sob orçamento, de acordo com o seu nível e os seus objetivos.</p>
 <a class="btn" href="mailto:{CONTACT}">✉️ Pedir um orçamento</a>
@@ -678,14 +695,16 @@ body = f'''<section class="page-hero"><div class="wrap article">
 <div class="tbl"><table><thead><tr><th>Données</th><th>Pourquoi</th><th>Base légale</th><th>Durée</th></tr></thead><tbody>
 <tr><td>Données techniques de connexion (adresse IP, navigateur, page demandée), enregistrées par l'hébergeur</td><td>Afficher le site et le protéger contre les attaques</td><td>Intérêt légitime (sécurité du site)</td><td>Durée fixée par l'hébergeur GitHub (voir sa politique)</td></tr>
 <tr><td>Ton e-mail et ton message, si tu nous écris (demande de devis, question)</td><td>Te répondre, préparer un devis pour des cours</td><td>Mesures précontractuelles à ta demande</td><td>3 ans après notre dernier échange</td></tr>
+<tr><td id="audience">Mesure d'audience anonyme : page vue, langue, site d'où tu arrives (Instagram, Google…), sections affichées, boutons cliqués. Pas de cookie, pas d'adresse IP ni d'identifiant enregistrés</td><td>Savoir quelles pages et quelles parties du site sont utiles, et l'améliorer</td><td>Intérêt légitime ; mesure d'audience exemptée de consentement (lignes directrices CNIL)</td><td>25 mois</td></tr>
 <tr><td id="youtube">Données envoyées à YouTube si tu lances une vidéo (adresse IP, données de navigation)</td><td>Lire la vidéo</td><td>Ton action : la vidéo ne se charge que si tu cliques dessus</td><td>Selon la politique de Google</td></tr>
 </tbody></table></div>
 <h2>Qui reçoit ces données ?</h2>
-<p>Uniquement Diana, et les prestataires techniques : GitHub, Inc. (hébergement du site, États-Unis), Google (messagerie Gmail et YouTube, États-Unis). Ces transferts hors de l'Union européenne sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. Aucune donnée n'est vendue.</p>
+<p>Uniquement Diana, et les prestataires techniques : GitHub, Inc. (hébergement du site, États-Unis), Railway (serveur qui reçoit la mesure d'audience, la même que celui de l'appli), Google (messagerie Gmail et YouTube, États-Unis). Ces transferts hors de l'Union européenne sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. Aucune donnée n'est vendue.</p>
 <h2>Tes droits</h2>
 <p>Tu peux demander l'accès, la rectification, l'effacement ou la limitation de tes données, t'opposer à leur traitement et demander leur portabilité, en écrivant à <a href="mailto:{CONTACT}">{CONTACT}</a>. Réponse sous un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
 <h2>Cookies</h2>
-<p>Le site ne dépose aucun cookie. Les polices de caractères sont hébergées sur le site lui-même (aucun appel à Google Fonts). Seul le lecteur YouTube, si tu cliques sur une vidéo, peut déposer ses propres traceurs ; nous utilisons la version « youtube-nocookie » qui en limite l'usage.</p>
+<p>Le site ne dépose aucun cookie. La mesure d'audience ne lit ni n'écrit rien sur ton appareil, sauf si tu la refuses : ton choix est alors gardé dans ton navigateur. Elle est aussi désactivée si ton navigateur envoie le signal « Do Not Track » ou « Global Privacy Control ». <button type="button" class="btn light" data-optout data-off="Refuser la mesure d'audience" data-on="Mesure refusée : la réactiver">Refuser la mesure d'audience</button></p>
+<p>Les polices de caractères sont hébergées sur le site lui-même (aucun appel à Google Fonts). Seul le lecteur YouTube, si tu cliques sur une vidéo, peut déposer ses propres traceurs ; nous utilisons la version « youtube-nocookie » qui en limite l'usage.</p>
 <h2>Et l'appli ?</h2>
 <p>L'appli Fala Diana a sa propre <a href="https://api.faladiana.app/api/legal/privacy" rel="noopener">politique de confidentialité</a>.</p>
 <p class="credit">Dernière mise à jour : 28 décembre 2026.</p>
@@ -718,14 +737,16 @@ body = f'''<section class="page-hero"><div class="wrap article">
 <div class="tbl"><table><thead><tr><th>Dados</th><th>Finalidade</th><th>Base legal (LGPD, art. 7)</th><th>Prazo</th></tr></thead><tbody>
 <tr><td>Dados técnicos de conexão (endereço IP, navegador, página acessada), registrados pela hospedagem</td><td>Exibir o site e protegê-lo contra ataques</td><td>Legítimo interesse (segurança)</td><td>Prazo definido pelo GitHub (veja a política dele)</td></tr>
 <tr><td>O seu e-mail e a sua mensagem, se você escrever para a gente (orçamento, dúvida)</td><td>Responder e preparar um orçamento de aulas</td><td>Procedimentos preliminares a um contrato, a seu pedido</td><td>3 anos após o último contato</td></tr>
+<tr><td id="audience">Medição de audiência anônima: página vista, idioma, site de origem (Instagram, Google…), seções exibidas, botões clicados. Sem cookie, sem endereço IP nem identificador registrados</td><td>Saber quais páginas e partes do site são úteis, e melhorá-lo</td><td>Legítimo interesse</td><td>25 meses</td></tr>
 <tr><td id="youtube">Dados enviados ao YouTube se você assistir a um vídeo (endereço IP, dados de navegação)</td><td>Reproduzir o vídeo</td><td>A sua ação: o vídeo só carrega se você clicar</td><td>Conforme a política do Google</td></tr>
 </tbody></table></div>
 <h2>Com quem os dados são compartilhados?</h2>
-<p>Somente com a Diana e com os prestadores técnicos: GitHub, Inc. (hospedagem, Estados Unidos) e Google (Gmail e YouTube, Estados Unidos). Nenhum dado é vendido.</p>
+<p>Somente com a Diana e com os prestadores técnicos: GitHub, Inc. (hospedagem, Estados Unidos), Railway (servidor que recebe a medição de audiência, o mesmo do app) e Google (Gmail e YouTube, Estados Unidos). Nenhum dado é vendido.</p>
 <h2>Os seus direitos (LGPD, art. 18)</h2>
 <p>Você pode pedir a confirmação do tratamento, o acesso, a correção, a anonimização, o bloqueio ou a eliminação dos seus dados, a portabilidade e informações sobre o compartilhamento, além de se opor ao tratamento, escrevendo para <a href="mailto:{CONTACT}">{CONTACT}</a>. Você também pode apresentar uma reclamação à Autoridade Nacional de Proteção de Dados (ANPD, <a href="https://www.gov.br/anpd" rel="noopener">gov.br/anpd</a>). Quem está na União Europeia também pode reclamar à CNIL (França).</p>
 <h2>Cookies</h2>
-<p>O site não grava cookies. As fontes são hospedadas no próprio site (sem Google Fonts). Só o player do YouTube, se você clicar em um vídeo, pode usar os seus próprios rastreadores; usamos a versão « youtube-nocookie », que limita esse uso.</p>
+<p>O site não grava cookies. A medição de audiência não lê nem grava nada no seu aparelho, salvo se você recusá-la: a sua escolha fica então guardada no navegador. Ela também é desativada se o navegador enviar o sinal « Do Not Track » ou « Global Privacy Control ». <button type="button" class="btn light" data-optout data-off="Recusar a medição de audiência" data-on="Medição recusada: reativar">Recusar a medição de audiência</button></p>
+<p>As fontes são hospedadas no próprio site (sem Google Fonts). Só o player do YouTube, se você clicar em um vídeo, pode usar os seus próprios rastreadores; usamos a versão « youtube-nocookie », que limita esse uso.</p>
 <h2>E o app?</h2>
 <p>O app Fala Diana tem a sua própria <a href="https://api.faladiana.app/api/legal/privacy" rel="noopener">política de privacidade</a>.</p>
 <p class="credit">Última atualização: 28 de dezembro de 2026.</p>

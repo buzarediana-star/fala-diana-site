@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.fala-diana.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4EDE1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aHpZq8CG2MhqL+iaStnNwMR7JEuaeuF6Ww+7vyB2DYg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-grtRcBhbM1wd2xa2/pBI1prZKr4wN0nJK4Rh8AjJQFI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://api.faladiana.app; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,14 +37,16 @@
 <div class="tbl"><table><thead><tr><th>Données</th><th>Pourquoi</th><th>Base légale</th><th>Durée</th></tr></thead><tbody>
 <tr><td>Données techniques de connexion (adresse IP, navigateur, page demandée), enregistrées par l'hébergeur</td><td>Afficher le site et le protéger contre les attaques</td><td>Intérêt légitime (sécurité du site)</td><td>Durée fixée par l'hébergeur GitHub (voir sa politique)</td></tr>
 <tr><td>Ton e-mail et ton message, si tu nous écris (demande de devis, question)</td><td>Te répondre, préparer un devis pour des cours</td><td>Mesures précontractuelles à ta demande</td><td>3 ans après notre dernier échange</td></tr>
+<tr><td id="audience">Mesure d'audience anonyme : page vue, langue, site d'où tu arrives (Instagram, Google…), sections affichées, boutons cliqués. Pas de cookie, pas d'adresse IP ni d'identifiant enregistrés</td><td>Savoir quelles pages et quelles parties du site sont utiles, et l'améliorer</td><td>Intérêt légitime ; mesure d'audience exemptée de consentement (lignes directrices CNIL)</td><td>25 mois</td></tr>
 <tr><td id="youtube">Données envoyées à YouTube si tu lances une vidéo (adresse IP, données de navigation)</td><td>Lire la vidéo</td><td>Ton action : la vidéo ne se charge que si tu cliques dessus</td><td>Selon la politique de Google</td></tr>
 </tbody></table></div>
 <h2>Qui reçoit ces données ?</h2>
-<p>Uniquement Diana, et les prestataires techniques : GitHub, Inc. (hébergement du site, États-Unis), Google (messagerie Gmail et YouTube, États-Unis). Ces transferts hors de l'Union européenne sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. Aucune donnée n'est vendue.</p>
+<p>Uniquement Diana, et les prestataires techniques : GitHub, Inc. (hébergement du site, États-Unis), Railway (serveur qui reçoit la mesure d'audience, la même que celui de l'appli), Google (messagerie Gmail et YouTube, États-Unis). Ces transferts hors de l'Union européenne sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne. Aucune donnée n'est vendue.</p>
 <h2>Tes droits</h2>
 <p>Tu peux demander l'accès, la rectification, l'effacement ou la limitation de tes données, t'opposer à leur traitement et demander leur portabilité, en écrivant à <a href="mailto:fala.diana973@gmail.com">fala.diana973@gmail.com</a>. Réponse sous un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
 <h2>Cookies</h2>
-<p>Le site ne dépose aucun cookie. Les polices de caractères sont hébergées sur le site lui-même (aucun appel à Google Fonts). Seul le lecteur YouTube, si tu cliques sur une vidéo, peut déposer ses propres traceurs ; nous utilisons la version « youtube-nocookie » qui en limite l'usage.</p>
+<p>Le site ne dépose aucun cookie. La mesure d'audience ne lit ni n'écrit rien sur ton appareil, sauf si tu la refuses : ton choix est alors gardé dans ton navigateur. Elle est aussi désactivée si ton navigateur envoie le signal « Do Not Track » ou « Global Privacy Control ». <button type="button" class="btn light" data-optout data-off="Refuser la mesure d'audience" data-on="Mesure refusée : la réactiver">Refuser la mesure d'audience</button></p>
+<p>Les polices de caractères sont hébergées sur le site lui-même (aucun appel à Google Fonts). Seul le lecteur YouTube, si tu cliques sur une vidéo, peut déposer ses propres traceurs ; nous utilisons la version « youtube-nocookie » qui en limite l'usage.</p>
 <h2>Et l'appli ?</h2>
 <p>L'appli Fala Diana a sa propre <a href="https://api.faladiana.app/api/legal/privacy" rel="noopener">politique de confidentialité</a>.</p>
 <p class="credit">Dernière mise à jour : 28 décembre 2026.</p>
@@ -55,7 +57,7 @@
 <p class="lead">Les premières leçons sont gratuites. Tu essaies, tu vois si ça te plaît.</p>
 <div class="btns" style="justify-content:center">
 <a class="btn light" href="https://apps.apple.com/fr/app/faladiana/id6762306241" rel="noopener"> Télécharger sur l'App Store</a>
-<a class="btn light" href="https://play.google.com/store/apps/details?id=fala.diana.off" rel="noopener">▶ Disponible sur Google Play</a>
+<a class="btn light" href="https://play.google.com/store/apps/details?id=fala.diana.off&referrer=utm_source%3Dfala-diana.com%26utm_medium%3Dsite" rel="noopener">▶ Disponible sur Google Play</a>
 </div></div></section>
 </main>
 <a class="mbar" href="#telecharger">📲 Télécharger l'appli gratuitement</a>
@@ -79,5 +81,22 @@ document.querySelectorAll('.tw').forEach(el=>{const W=JSON.parse(el.dataset.w);i
 {const z=document.querySelector('.quiz');if(z){const Q=JSON.parse(z.dataset.q);let i=0;const q=z.querySelector('.q'),o=z.querySelector('.opts'),f=z.querySelector('.fb'),n=z.querySelector('.next');
 const show=()=>{const c=Q[i];q.textContent=c.q;f.textContent='';n.hidden=true;o.innerHTML='';c.o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{o.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===c.a)x.classList.add('ok')});if(k!==c.a)b.classList.add('ko');f.textContent=(k===c.a?z.dataset.ok:z.dataset.ko)+' '+c.e;n.hidden=false};o.appendChild(b)})};
 n.onclick=()=>{i=(i+1)%Q.length;show()};show()}}
+{const A='https://api.faladiana.app/api/site/events',N=navigator,L=document.documentElement.lang.startsWith('pt')?'pt':'fr';
+let off=false;try{off=localStorage.getItem('fd_noaudience')==='1'}catch(e){}
+if(N.doNotTrack==='1'||N.globalPrivacyControl)off=true;
+const send=(e,name,src)=>{if(off)return;try{fetch(A,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({e,lang:L,page:location.pathname,name,src})}).catch(()=>{})}catch(x){}};
+const src=(()=>{const q=new URLSearchParams(location.search).get('utm_source');const r=(q||document.referrer||'').toLowerCase();if(!r)return'direct';
+if(!q){try{if(new URL(r).host===location.host)return'site'}catch(e){}}
+for(const k of['instagram','facebook','tiktok','youtube','google','bing','whatsapp','linkedin','threads'])if(r.includes(k)||(k==='facebook'&&(r.includes('fb.')||r.includes('fb.me')))||(k==='whatsapp'&&r.includes('wa.me')))return k;return'other'})();
+send('view',null,src);
+const SEC={hero:'hero',news:'news',route:'route',vids:'vids',faq:'faq',cta:'telecharger'};const seen=new Set();
+const io3=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const n=en.target.dataset.sec;if(n&&!seen.has(n)){seen.add(n);send('section',n)}io3.unobserve(en.target)}),{threshold:.35});
+document.querySelectorAll('main section').forEach(sc=>{let n=sc.id==='cours'?'cours':null;if(!n)for(const c in SEC)if(sc.classList.contains(c)){n=SEC[c];break}if(n){sc.dataset.sec=n;io3.observe(sc)}});
+document.addEventListener('click',ev=>{const a=ev.target.closest('a,button');if(!a)return;const h=(a.getAttribute('href')||'').toLowerCase();let n=null;
+if(h.includes('apps.apple.com'))n='appstore';else if(h.includes('play.google.com'))n='googleplay';else if(a.classList.contains('yt')||h.includes('youtube.com'))n='youtube';
+else if(h.startsWith('mailto:'))n=/devis|orçamento|orcamento/i.test(a.textContent)?'devis':'contact';else if(h.includes('cgv')||h.includes('condicoes'))n='cgv';
+else if(h.includes('wa.me')||h.includes('whatsapp'))n='whatsapp';else if(a.closest('.seg,.pick'))n='lang-switch';
+if(n)send('click',n)},{capture:true});
+document.querySelectorAll('[data-optout]').forEach(b=>{const upd=()=>{b.textContent=off?b.dataset.on:b.dataset.off};upd();b.onclick=()=>{off=!off;try{off?localStorage.setItem('fd_noaudience','1'):localStorage.removeItem('fd_noaudience')}catch(e){}upd()}})}
 </script>
 </body></html>
