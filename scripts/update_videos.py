@@ -7,7 +7,7 @@ sinon d'après les hashtags du titre ou de la description :
   #apprendreleportugais / #portugaisdubresil / #portugais     -> page FR (francophones)
   aucun des deux                                               -> les deux pages
 """
-import json, os, urllib.request, xml.etree.ElementTree as ET
+import json, os, sys, time, urllib.request, xml.etree.ElementTree as ET
 
 CHANNEL_ID = "UCSk9FtcDrFMzYi-jD7diuIg"
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
@@ -26,7 +26,19 @@ def guess(text):
 
 def main():
     req = urllib.request.Request(FEED, headers={"User-Agent": "Mozilla/5.0 (fala-diana-site)"})
-    root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+    root = None
+    for attempt in range(3):
+        try:
+            root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+            break
+        except Exception as err:
+            print(f"essai {attempt + 1} : flux YouTube indisponible ({err})")
+            time.sleep(20 * (attempt + 1))
+    if root is None:
+        # YouTube répond parfois 503/404 quelques minutes : on garde la liste actuelle
+        # et on réessaiera à l'heure suivante, sans marquer l'action en échec.
+        print("::warning::Flux YouTube indisponible, liste des vidéos inchangée")
+        sys.exit(0)
     manual = json.load(open(LANGS)) if os.path.exists(LANGS) else {}
     vids = []
     for e in root.findall("a:entry", NS):
