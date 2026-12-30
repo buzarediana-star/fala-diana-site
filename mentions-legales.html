@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.fala-diana.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4EDE1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-grtRcBhbM1wd2xa2/pBI1prZKr4wN0nJK4Rh8AjJQFI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://api.faladiana.app; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uPVJ1bab6S3mvoxexKiAXjuX+8grK17ZPLvN+PMlTzU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://api.faladiana.app; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,6 +26,7 @@
 <a href="./" aria-label="Fala Diana, accueil"><img src="assets/logo.png" alt="Logo Fala Diana" width="48" height="48"></a>
 <nav><a href="apprendre-portugais-bresil.html" class="hide-m">Apprendre le portugais</a><a href="faux-amis-portugais-francais.html" class="hide-m">Faux amis</a><a href="celpe-bras.html" class="hide-m">CELPE-Bras</a><a href="blog/">Blog</a><div class="seg" role="group" aria-label="Choisir la langue / Escolher o idioma"><span aria-current="true" title="Je parle français, j'apprends le portugais">🇫🇷→🇧🇷</span><a href="pt/" lang="pt-BR" title="Falo português, quero aprender francês">🇧🇷→🇫🇷</a></div><a class="btn acc" href="#telecharger">Télécharger</a></nav>
 </div></header>
+<div class="ptbar" hidden style="background:#1F7A4D;color:#fff;font-weight:600;font-size:.95rem"><div class="wrap" style="display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px"><a href="pt/" lang="pt-BR" style="color:#fff;flex:1;min-height:44px;display:flex;align-items:center">🇧🇷 Você é brasileiro? Veja o site em português →</a><button type="button" class="ptbar-x" aria-label="Fechar" style="background:none;border:0;color:#fff;font-size:1.4rem;min-width:44px;min-height:44px;cursor:pointer">×</button></div></div>
 <main>
 <section class="page-hero"><div class="wrap article">
 <h1>Mentions légales</h1></div></section>
@@ -71,6 +72,7 @@ document.querySelectorAll('.tw').forEach(el=>{const W=JSON.parse(el.dataset.w);i
 {const z=document.querySelector('.quiz');if(z){const Q=JSON.parse(z.dataset.q);let i=0;const q=z.querySelector('.q'),o=z.querySelector('.opts'),f=z.querySelector('.fb'),n=z.querySelector('.next');
 const show=()=>{const c=Q[i];q.textContent=c.q;f.textContent='';n.hidden=true;o.innerHTML='';c.o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{o.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===c.a)x.classList.add('ok')});if(k!==c.a)b.classList.add('ko');f.textContent=(k===c.a?z.dataset.ok:z.dataset.ko)+' '+c.e;n.hidden=false};o.appendChild(b)})};
 n.onclick=()=>{i=(i+1)%Q.length;show()};show()}}
+{const P=document.querySelector('.ptbar');if(P){let no=false;try{no=localStorage.getItem('fd_ptbar')==='0'}catch(e){}const langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();if(!no&&/(^|,)pt/.test(langs))P.hidden=false;P.querySelector('.ptbar-x').onclick=()=>{P.hidden=true;try{localStorage.setItem('fd_ptbar','0')}catch(e){}}}}
 {const A='https://api.faladiana.app/api/site/events',N=navigator,L=document.documentElement.lang.startsWith('pt')?'pt':'fr';
 let off=false;try{off=localStorage.getItem('fd_noaudience')==='1'}catch(e){}
 if(N.doNotTrack==='1'||N.globalPrivacyControl)off=true;
@@ -85,7 +87,7 @@ document.querySelectorAll('main section').forEach(sc=>{let n=sc.id==='cours'?'co
 document.addEventListener('click',ev=>{const a=ev.target.closest('a,button');if(!a)return;const h=(a.getAttribute('href')||'').toLowerCase();let n=null;
 if(h.includes('apps.apple.com'))n='appstore';else if(h.includes('play.google.com'))n='googleplay';else if(a.classList.contains('yt')||h.includes('youtube.com'))n='youtube';
 else if(h.startsWith('mailto:'))n=/devis|orçamento|orcamento/i.test(a.textContent)?'devis':'contact';else if(h.includes('cgv')||h.includes('condicoes'))n='cgv';
-else if(h.includes('wa.me')||h.includes('whatsapp'))n='whatsapp';else if(a.closest('.seg,.pick'))n='lang-switch';
+else if(h.includes('wa.me')||h.includes('whatsapp'))n='whatsapp';else if(a.closest('.ptbar'))n='pt-banner';else if(a.closest('.seg,.pick'))n='lang-switch';
 if(n)send('click',n)},{capture:true});
 document.querySelectorAll('[data-optout]').forEach(b=>{const upd=()=>{b.textContent=off?b.dataset.on:b.dataset.off};upd();b.onclick=()=>{off=!off;try{off?localStorage.setItem('fd_noaudience','1'):localStorage.removeItem('fd_noaudience')}catch(e){}upd()}})}
 </script>

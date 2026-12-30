@@ -19,7 +19,7 @@ T = {
              other=('🇧🇷 Português', 'pt/'), dl='Télécharger', ios="Télécharger sur l'App Store", android='Disponible sur Google Play',
              footer_tag="Fala Diana, l'appli créée en Guyane pour passer du français au portugais du Brésil… et inversement.",
              legal='Mentions légales', privacy='Confidentialité', social='Suis-nous', faux_k='LE FAUX-AMI DU JOUR'),
-  'pt': dict(lang='pt-BR', nav=[('Aprender francês', 'aprender-frances.html'), ('Falsos amigos', 'falsos-amigos-frances-portugues.html')],
+  'pt': dict(lang='pt-BR', nav=[('Aprender francês', 'aprender-frances.html'), ('Falsos amigos', 'falsos-amigos-frances-portugues.html'), ('Blog', 'blog/')],
              other=('🇫🇷 Français', '../'), dl='Baixar', ios='Baixar na App Store', android='Disponível no Google Play',
              footer_tag='Fala Diana, o app criado na Guiana Francesa para passar do português ao francês… e vice-versa.',
              legal='Aviso legal', privacy='Privacidade', social='Siga a gente', faux_k='O FALSO AMIGO DO DIA'),
@@ -39,6 +39,7 @@ def page(path, lang, title, desc, body, faux=None, jsonld=None, alt=None):
         other = f'<div class="seg" role="group" aria-label="Choisir la langue / Escolher o idioma"><span aria-current="true" title="Je parle français, j\'apprends le portugais">🇫🇷→🇧🇷</span><a href="{root}pt/" lang="pt-BR" title="Falo português, quero aprender francês">🇧🇷→🇫🇷</a></div>'
         home = f'{root}' if root else './'
         ios = APPSTORE
+    PTBAR = '' if lang == 'pt' else f'<div class="ptbar" hidden style="background:#1F7A4D;color:#fff;font-weight:600;font-size:.95rem"><div class="wrap" style="display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px"><a href="{root}pt/" lang="pt-BR" style="color:#fff;flex:1;min-height:44px;display:flex;align-items:center">🇧🇷 Você é brasileiro? Veja o site em português →</a><button type="button" class="ptbar-x" aria-label="Fechar" style="background:none;border:0;color:#fff;font-size:1.4rem;min-width:44px;min-height:44px;cursor:pointer">×</button></div></div>\n'
     if body.lstrip().startswith('<section class="page-hero"><div class="wrap article">'):
         i = body.find('class="lead"')
         cut = body.find('</p>', i) + 4 if i != -1 else body.find('</h1>') + 5
@@ -82,7 +83,7 @@ def page(path, lang, title, desc, body, faux=None, jsonld=None, alt=None):
 <a href="{home}" aria-label="Fala Diana, accueil"><img src="{root}assets/logo.png" alt="Logo Fala Diana" width="48" height="48"></a>
 <nav>{nav}{other}<a class="btn acc" href="#telecharger">{t['dl']}</a></nav>
 </div></header>
-<main>
+{PTBAR}<main>
 {body}
 {faux_html}
 <section id="telecharger" class="cta"><div class="wrap">
@@ -114,6 +115,7 @@ document.querySelectorAll('.tw').forEach(el=>{{const W=JSON.parse(el.dataset.w);
 {{const z=document.querySelector('.quiz');if(z){{const Q=JSON.parse(z.dataset.q);let i=0;const q=z.querySelector('.q'),o=z.querySelector('.opts'),f=z.querySelector('.fb'),n=z.querySelector('.next');
 const show=()=>{{const c=Q[i];q.textContent=c.q;f.textContent='';n.hidden=true;o.innerHTML='';c.o.forEach((t,k)=>{{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{{o.querySelectorAll('button').forEach((x,j)=>{{x.disabled=true;if(j===c.a)x.classList.add('ok')}});if(k!==c.a)b.classList.add('ko');f.textContent=(k===c.a?z.dataset.ok:z.dataset.ko)+' '+c.e;n.hidden=false}};o.appendChild(b)}})}};
 n.onclick=()=>{{i=(i+1)%Q.length;show()}};show()}}}}
+{{const P=document.querySelector('.ptbar');if(P){{let no=false;try{{no=localStorage.getItem('fd_ptbar')==='0'}}catch(e){{}}const langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();if(!no&&/(^|,)pt/.test(langs))P.hidden=false;P.querySelector('.ptbar-x').onclick=()=>{{P.hidden=true;try{{localStorage.setItem('fd_ptbar','0')}}catch(e){{}}}}}}}}
 {{const A='https://api.faladiana.app/api/site/events',N=navigator,L=document.documentElement.lang.startsWith('pt')?'pt':'fr';
 let off=false;try{{off=localStorage.getItem('fd_noaudience')==='1'}}catch(e){{}}
 if(N.doNotTrack==='1'||N.globalPrivacyControl)off=true;
@@ -128,7 +130,7 @@ document.querySelectorAll('main section').forEach(sc=>{{let n=sc.id==='cours'?'c
 document.addEventListener('click',ev=>{{const a=ev.target.closest('a,button');if(!a)return;const h=(a.getAttribute('href')||'').toLowerCase();let n=null;
 if(h.includes('apps.apple.com'))n='appstore';else if(h.includes('play.google.com'))n='googleplay';else if(a.classList.contains('yt')||h.includes('youtube.com'))n='youtube';
 else if(h.startsWith('mailto:'))n=/devis|orçamento|orcamento/i.test(a.textContent)?'devis':'contact';else if(h.includes('cgv')||h.includes('condicoes'))n='cgv';
-else if(h.includes('wa.me')||h.includes('whatsapp'))n='whatsapp';else if(a.closest('.seg,.pick'))n='lang-switch';
+else if(h.includes('wa.me')||h.includes('whatsapp'))n='whatsapp';else if(a.closest('.ptbar'))n='pt-banner';else if(a.closest('.seg,.pick'))n='lang-switch';
 if(n)send('click',n)}},{{capture:true}});
 document.querySelectorAll('[data-optout]').forEach(b=>{{const upd=()=>{{b.textContent=off?b.dataset.on:b.dataset.off}};upd();b.onclick=()=>{{off=!off;try{{off?localStorage.setItem('fd_noaudience','1'):localStorage.removeItem('fd_noaudience')}}catch(e){{}}upd()}}}})}}
 </script>
@@ -752,6 +754,50 @@ body = f'''<section class="page-hero"><div class="wrap article">
 <p class="credit">Última atualização: 28 de dezembro de 2026.</p>
 </div></section>'''
 urls.append(page('pt/privacidade.html', 'pt', "Política de privacidade – Fala Diana", "Como o site Fala Diana trata os seus dados: sem cookies, sem rastreamento.", body))
+
+# ---------------- PT : blog ----------------
+body = f'''<section class="page-hero"><div class="wrap article">
+<span class="tag">Blog</span>
+<h1>O caderno da Fala Diana</h1>
+<p class="lead">Cultura, idioma e dicas práticas entre o Brasil, a Guiana Francesa e a França.</p>
+<div class="cards">
+<a class="card reveal" href="morar-na-guiana-francesa.html" style="text-decoration:none;color:inherit"><img src="../../assets/guyane-montabo.jpg" alt="Praia de Montabo com coqueiros, na Guiana Francesa" loading="lazy" width="800" height="1000"><h3 style="margin-top:12px">Como é morar na Guiana Francesa?</h3><p>Documentos, idioma, dia a dia: o que saber antes de atravessar o Oiapoque.</p></a>
+</div></div></section>'''
+urls.append(page('pt/blog/index.html', 'pt', "Blog Fala Diana: cultura e idioma entre o Brasil, a Guiana Francesa e a França",
+     "Artigos sobre a Guiana Francesa, a França e o idioma francês para brasileiros, pela Fala Diana.", body))
+
+body = '''<section class="page-hero"><div class="wrap article">
+<span class="tag">Guiana Francesa</span>
+<h1>Como é morar na Guiana Francesa?</h1>
+<p class="lead">Do outro lado do rio Oiapoque começa a França… e a União Europeia. O que muda no dia a dia, e por que o francês faz toda a diferença.</p>
+<figure class="polaroid"><img src="../../assets/guyane-montabo.jpg" alt="Praia de Montabo com coqueiros, em Caiena" width="720" height="900"><figcaption>Montabo, Caiena</figcaption></figure>
+<p class="credit">Foto: Diana / Fala Diana</p>
+<h2>Um pedaço da França na América do Sul</h2>
+<p>A Guiana Francesa não é um país: é um território da França, e faz parte da União Europeia. Por isso, a moeda é o euro, as leis são francesas e o idioma oficial é o francês. Nas ruas, você também ouve o crioulo guianense, o português, o espanhol, línguas indígenas e muitas outras. A capital é Caiena, e Kourou abriga o centro espacial de onde decolam os foguetes europeus.</p>
+<h2>Entrar: o que mudou em 2026</h2>
+<p>Desde 31 de julho de 2026, brasileiros não precisam mais de visto para viagens curtas à Guiana Francesa (até 30 dias, segundo o acordo anunciado pelos dois governos). Basta o passaporte válido. Por terra, a entrada é pela ponte sobre o rio Oiapoque, entre Oiapoque (AP) e Saint-Georges.</p>
+<p><strong>Atenção:</strong> essa isenção vale para viagens curtas. Para morar, estudar ou trabalhar, é preciso um visto de longa duração ou um título de residência (« un titre de séjour »). As regras mudam: confira sempre no site oficial France-Visas e no consulado da França antes de viajar.</p>
+<h2>O francês, do primeiro dia ao título de residência</h2>
+<p>Na Guiana, quase tudo acontece em francês: aluguel, banco, escola das crianças, consultas médicas, entrevistas de emprego e, claro, a administração. E desde 1º de janeiro de 2026, quem pede um primeiro título de residência plurianual na França precisa comprovar o nível A2 de francês e ser aprovado em um exame cívico (para o cartão de residente de 10 anos, o nível exigido é B1).</p>
+<p>Ou seja: aprender francês não é só um bônus, é parte do projeto.</p>
+<h2>Palavras que você vai usar logo</h2>
+<ul>
+<li>« un rendez-vous »: um horário marcado (na prefeitura, no médico, no banco…)</li>
+<li>« un justificatif de domicile »: um comprovante de endereço</li>
+<li>« une attestation »: uma declaração, um comprovante</li>
+<li>« le loyer »: o aluguel</li>
+<li>« la mairie »: a prefeitura (a da cidade)</li>
+<li>« la préfecture »: o órgão do Estado que cuida, entre outras coisas, dos títulos de residência. Não confunda com a prefeitura!</li>
+</ul>
+<h2>O dia a dia</h2>
+<p>O clima é equatorial: quente e úmido o ano todo, com uma longa estação de chuvas. Os preços são em euro e muitos produtos vêm da Europa, então o custo de vida costuma ser alto para quem chega do Brasil. Em compensação, a cultura é riquíssima: o Carnaval da Guiana dura semanas, de janeiro até a Quarta-Feira de Cinzas, e na mesa você encontra o « couac » (uma farinha de mandioca bem parecida com a farinha d'água do Norte) e o « bouillon d'awara », o prato da Páscoa.</p>
+<h2>Prepare o seu francês com a Fala Diana</h2>
+<p>A Fala Diana foi criada aqui, na Guiana Francesa. No app, você aprende o francês do dia a dia com aulas curtas e áudio de nativos, e o espaço Objectif France prepara para o teste de francês e o exame cívico exigidos para o título de residência. As primeiras aulas são gratuitas.</p>
+<p style="font-size:.85rem">A Fala Diana não presta assessoria de imigração. As informações deste artigo são gerais e podem mudar: para o seu caso, consulte sempre os sites oficiais.</p>
+</div></section>'''
+urls.append(page('pt/blog/morar-na-guiana-francesa.html', 'pt', "Como é morar na Guiana Francesa: documentos, idioma e dia a dia",
+     "Guia para brasileiros: entrada sem visto desde julho de 2026, título de residência, nível de francês exigido e dia a dia na Guiana Francesa.",
+     body, faux=("", "« la prime » ≠ a prima", "No trabalho, « la prime » é o bônus, a gratificação. A prima é « la cousine »!", "« A prima », en français : « la cousine ».")))
 
 # sitemap + robots
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
